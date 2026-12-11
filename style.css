@@ -1,0 +1,108 @@
+/*
+VOICE: kordaat, betrouwbaar, snel — een hulpdienst die je om 3u 's nachts op de E19 wil zien.
+IDEA: de signalisatie van de snelweg: schuine strepen, reflecterend rood op marineblauw.
+PICTURE: nachtelijke snelweg met interventiewagen met zwaailicht bij een auto in panne.
+COLOUR and TYPE: marine #0B3558 dominant, wit steun, signaalrood #E0283A accent; Saira (cursief, zwaar) zoals het logo + Barlow.
+LAYOUT: witte kopbalk met logo, volle marineblauwe banden, inhoud max 1200px, alles gestapeld onder 700px.
+*/
+@font-face{font-family:"Saira";font-style:italic;font-weight:700;font-display:swap;src:url(fonts/saira-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"Saira";font-style:italic;font-weight:800;font-display:swap;src:url(fonts/saira-latin-800-italic.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light;--redtxt:#C41D2E;--navy:#0B3558;--navy2:#072640;--red:#E0283A;--ink:#14212e;--mute:#566575;--line:#dde3ea;--soft:#f2f5f8;--w:1200px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Barlow",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira",system-ui,sans-serif;font-style:italic;font-weight:800;line-height:1.08;margin:0 0 .5em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(30px,5vw,54px);overflow-wrap:break-word}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em}a{color:var(--navy)}strong{font-weight:600}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:12px 18px;z-index:99}.skip:focus{left:12px;top:12px}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--w);margin:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.soft{background:var(--soft)}
+.dark{background:var(--navy);color:#e8eef5}.dark h1,.dark h2,.dark h3{color:#fff}.dark a{color:#fff}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}.dark .lead{color:#c3d1df}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:6px;font:italic 700 17px "Saira",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#c41d2e}
+.btn-line{border-color:currentColor;color:inherit;background:none}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.stripes{display:inline-block;width:34px;height:22px;background:repeating-linear-gradient(115deg,var(--red) 0 5px,transparent 5px 10px);vertical-align:middle;margin-right:10px}
+.kicker{font:italic 700 15px "Saira",sans-serif;color:var(--redtxt);margin:0 0 10px;display:flex;align-items:center}
+
+/* header */
+.top{background:var(--navy2);color:#fff;font-size:14px;padding:7px max(5vw,18px)}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a{color:#fff;font-weight:600;text-decoration:none}
+.top .live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3bd16f;margin-right:8px;box-shadow:0 0 0 3px #3bd16f40}
+header.site{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:12px max(5vw,18px)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo img{height:44px;width:auto}
+nav.menu{display:flex;align-items:center;gap:4px}
+nav.menu a{text-decoration:none;font:italic 700 16px "Saira",sans-serif;color:var(--navy);padding:10px 12px;border-radius:6px}
+nav.menu a:hover{background:var(--soft)}
+nav.menu a[aria-current=page]{color:var(--red)}
+nav.menu .btn{margin-left:8px;padding:10px 18px;color:#fff}
+.burger{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;color:var(--navy)}
+.burger svg{width:28px;height:28px}
+@media(max-width:700px){.top .live{display:none}.top .wrap{justify-content:center}}
+@media(max-width:1020px){
+ .burger{display:block}
+ nav.menu{position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:10px max(5vw,18px) 20px;border-bottom:1px solid var(--line);display:none}
+ nav.menu.open{display:flex}
+ nav.menu a{padding:14px 8px;border-bottom:1px solid var(--line)}
+ nav.menu .btn{margin:12px 0 0;justify-content:center}
+ .logo img{height:34px}
+}
+
+/* page hero (subpages) */
+.phero{background:var(--navy);color:#fff;padding:clamp(44px,6vw,80px) max(5vw,18px);position:relative;overflow:hidden}
+.phero::after{content:"";position:absolute;right:-60px;top:0;bottom:0;width:260px;background:repeating-linear-gradient(115deg,var(--red) 0 14px,transparent 14px 30px);opacity:.9;clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
+.phero h1{color:#fff;position:relative;z-index:1;max-width:18ch}
+.phero p{color:#c3d1df;font-size:19px;max-width:56ch;position:relative;z-index:1;margin:0}
+.crumb{font-size:14px;color:#9fb3c8;margin-bottom:14px;position:relative;z-index:1}.crumb a{color:#9fb3c8}
+@media(max-width:700px){.phero::after{width:70px;right:-30px;opacity:.55}.phero h1,.phero p,.crumb{padding-right:40px}}
+
+/* grids & cards */
+.grid{display:grid;gap:22px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.nw{white-space:nowrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px}
+.card .ico{width:52px;height:52px;border-radius:10px;background:var(--navy);display:grid;place-items:center;margin-bottom:16px}
+.card .ico svg{width:28px;height:28px;color:#fff}
+.card p{color:var(--mute);margin:0}
+.split{display:grid;gap:clamp(28px,5vw,70px);grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center}
+.checks{list-style:none;padding:0;margin:0 0 1.2em}
+.checks li{padding:8px 0 8px 34px;position:relative;border-bottom:1px solid var(--line)}
+.dark .checks li{border-color:#ffffff22}
+.checks li::before{content:"";position:absolute;left:0;top:13px;width:20px;height:14px;background:repeating-linear-gradient(115deg,var(--red) 0 4px,transparent 4px 8px)}
+.note{border-left:5px solid var(--red);background:var(--soft);padding:18px 22px;border-radius:0 8px 8px 0}
+
+/* CTA band */
+.cta{background:var(--red);color:#fff;padding:clamp(36px,5vw,60px) max(5vw,18px)}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{color:#fff;margin:0}.cta p{margin:6px 0 0;color:#ffe3e6}
+.cta .btn{background:#fff;color:var(--red)}
+.tel{font:italic 800 clamp(26px,3.5vw,38px) "Saira",sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.tel:hover{text-decoration:underline}
+
+/* footer */
+footer.site{background:var(--navy2);color:#b9c7d6;padding:56px max(5vw,18px) 24px;font-size:15px}
+footer .cols{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+footer h3{color:#fff;font-size:17px;margin-bottom:12px}
+footer a{color:#b9c7d6;text-decoration:none}footer a:hover{color:#fff}
+footer ul{list-style:none;padding:0;margin:0}footer li{padding:4px 0}
+footer .flogo{background:#fff;display:inline-block;padding:10px 14px;border-radius:8px;margin-bottom:14px}
+footer .flogo img{height:30px;width:auto}
+footer .legal{border-top:1px solid #ffffff1f;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+
+/* mobile call bar */
+.callbar{display:none}
+@media(max-width:700px){
+ .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--red);color:#fff;justify-content:center;align-items:center;gap:10px;min-height:56px;font:italic 800 18px "Saira",sans-serif;text-decoration:none;box-shadow:0 -4px 16px #0003}
+ .callbar svg{width:22px;height:22px}
+ body{padding-bottom:56px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
