@@ -1,3 +1,4 @@
+@font-face{font-family:"TvInter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
 /*
 VOICE: kordaat, betrouwbaar, snel — een hulpdienst die je om 3u 's nachts op de E19 wil zien.
 IDEA: de signalisatie van de snelweg: schuine strepen, reflecterend rood op marineblauw.
@@ -106,6 +107,8 @@ footer .legal{border-top:1px solid #ffffff1f;margin-top:40px;padding-top:20px;di
  body{padding-bottom:56px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-footer .legal .credit{white-space:nowrap}
-footer .legal .credit a{color:#fff;font-weight:600}footer .legal .credit a:hover{text-decoration:underline}
+footer .legal .credit{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+footer .legal .credit>span{opacity:.85}
+footer .legal .credit .tv{display:inline-flex;align-items:center;gap:6px;font:600 11.5px/1 "TvInter",system-ui,sans-serif;letter-spacing:.2em;color:#fff;text-decoration:none;transition:opacity .2s}
+footer .legal .credit .tv:hover{opacity:.75;text-decoration:none}
+footer .legal .credit .tv svg{width:15px;height:15px;flex:none}
