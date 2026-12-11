@@ -106,3 +106,6 @@ footer .legal{border-top:1px solid #ffffff1f;margin-top:40px;padding-top:20px;di
  body{padding-bottom:56px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+footer .legal .credit{white-space:nowrap}
+footer .legal .credit a{color:#fff;font-weight:600}footer .legal .credit a:hover{text-decoration:underline}
